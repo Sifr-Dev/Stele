@@ -1,2 +1,2 @@
 // Stele prototype entry point (the docs builder).
-console.log("prototype ready");
+// prototype entry point for Stele
