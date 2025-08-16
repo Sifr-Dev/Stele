@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "requiredPages": [
+    "index.md",
+    "guide/install.md",
+    "guide/configuration.md",
+    "guide/metering.md",
+    "api/authentication.md",
+    "api/events.md",
+    "reference/errors.md",
+    "reference/cli.md"
+  ],
+  "requiredHeadings": [
+    { "page": "guide/install.md", "heading": "Verify the installation", "depth": 2 },
+    { "page": "guide/configuration.md", "heading": "Project configuration", "depth": 2 },
+    { "page": "guide/metering.md", "heading": "Aggregation windows" },
+    { "page": "api/authentication.md", "heading": "Send an API key", "depth": 2 },
+    { "page": "reference/errors.md", "heading": "Error codes", "depth": 2 },
+    { "page": "reference/cli.md", "heading": "Exit codes" }
+  ],
+  "requiredCommands": [
+    { "command": "lumen --version", "page": "guide/install.md" },
+    { "command": "lumen usage push --project demo --meter api_calls --quantity 1", "page": "guide/install.md" },
+    { "command": "lumen config validate --config ./lumen.toml", "page": "guide/configuration.md" },
+    { "command": "lumen quota show --project demo --json" }
+  ],
+  "codeBlocks": [
+    {
+      "page": "guide/install.md",
+      "language": "bash",
+      "title": "Install on Linux or macOS",
+      "contains": ["curl -fsSL https://get.lumen.example/install.sh | sh"],
+      "minCount": 1
+    },
+    {
+      "page": "api/authentication.md",
+      "language": "http",
+      "contains": ["Authorization: Bearer $LUMEN_API_KEY"],
+      "minCount": 1
+    },
+    {
+      "page": "api/events.md",
+      "language": "http",
+      "contains": ["GET /v1/quotas/{project}", "GET /v1/events/{event_id}"],
+      "minCount": 2
+    },
+    {
+      "page": "reference/errors.md",
+      "language": "json",
+      "contains": ["\"code\": \"quota_exceeded\""],
+      "minCount": 1
+    }
+  ],
+  "openapi": {
+    "file": "../openapi.json",
+    "requireDocumentedRoutes": true,
+    "requireRoutesInSpec": true
+  }
+}
