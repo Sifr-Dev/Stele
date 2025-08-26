@@ -1,0 +1,10 @@
+{
+  "name": "Stele",
+  "description": "Docs-as-code static site builder with link, anchor, and contract checks",
+  "stack": [
+    "bun",
+    "typescript"
+  ],
+  "status": "active",
+  "primary_language": "TypeScript"
+}
