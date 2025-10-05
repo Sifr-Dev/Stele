@@ -76,6 +76,24 @@ describe("site build", () => {
     expect(install).toContain('class="nav-link active" href="install.html" aria-current="page"');
   });
 
+  test("writes a nested section index as <section>/index.html", async () => {
+    const root = await makeProject({
+      docs: {
+        "index.md": doc("Home", "Read the [guide](guide/index.md) or jump to [install](guide/install.md)."),
+        "guide/index.md": doc("Guide", "Landing page for the guide section."),
+        "guide/install.md": doc("Install", "Back to the [guide](index.md)."),
+      },
+    });
+    const out = join(root, "dist");
+    const result = await buildFrom(root, out);
+    expect(result.files).toContain("guide/index.html");
+    expect(result.files).not.toContain("guideindex.html");
+    const guideIndex = await readFile(join(out, "guide/index.html"), "utf8");
+    expect(guideIndex).toContain('href="install.html"');
+    const install = await readFile(join(out, "guide/install.html"), "utf8");
+    expect(install).toContain('href="index.html"');
+  });
+
   test("two builds of the same input are byte-identical", async () => {
     const root = await makeProject({ docs: pages });
     await buildFrom(root, join(root, "dist-a"));
