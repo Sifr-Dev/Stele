@@ -1,3 +1,10 @@
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/negative-wordmark.svg">
+    <img src="assets/negative-wordmark-void.svg" alt="Negative" width="240">
+  </picture>
+</p>
+
 # Stele
 
 Docs-as-code static site builder that fails when documentation stops matching the product.
@@ -5,6 +12,8 @@ Docs-as-code static site builder that fails when documentation stops matching th
 [![CI](https://github.com/Sifr-Dev/Stele/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Stele/actions/workflows/ci.yml)
 [![Bun](https://img.shields.io/badge/Bun-1.4-black)](https://bun.sh)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**Language:** **English** | [العربية](README.ar.md)
 
 Stele parses a directory of Markdown files, renders a static HTML site, and then
 refuses to call the result valid until links, anchors, heading ids, the link
@@ -15,6 +24,9 @@ Markdown parser, highlighter, and preview server are local code.
 The name is the stone slab a contract was cut into. The tool treats documentation
 the same way: the prose and a machine-readable contract are checked against each
 other on every run.
+
+**Other languages:** [العربية](README.ar.md) — this README and the main docs
+pages are also available in Arabic under [`docs/ar/`](docs/ar/index.md).
 
 ## What it does
 
@@ -151,22 +163,28 @@ src/
   serve.ts        preview server
   assets.ts       embedded stylesheet and search script
 docs/             the project's own documentation, checked by the tool
+docs/ar/          the Arabic edition of the same documentation pages
 fixtures/docs/    the eight-page Lumen fixture, with contract and OpenAPI spec
 fixtures/broken/  a fixture that intentionally fails six structural checks
 tests/            parser, graph, anchor, contract, determinism, and CLI tests
 scripts/          the two-build determinism proof
+assets/           Negative brand assets used by the READMEs
 ```
 
 ## Verification
 
 ```bash
 bun run typecheck          # tsc --noEmit
-bun test                   # 120 tests, 286 assertions, 9 files
-bun run check              # 5 pages, 15 links, 20 contract checks
+bun test                   # 121 tests, 290 assertions, 9 files
+bun run check              # 10 pages, 39 links, 26 contract checks
 bun run check:fixtures     # 8 pages, 33 links, 33 contract checks
 bun run build              # writes dist/
 bun run check:determinism  # 13 outputs byte-identical across two builds
 ```
+
+The docs set is bilingual: `docs/` is English, `docs/ar/` is Arabic, and the
+contract requires both editions to keep the same five pages and the CLI exit
+code section, so a missing translation fails the build instead of drifting.
 
 The suite covers frontmatter parsing and schema failures, the Markdown parser
 and highlighter, slug and anchor allocation, link resolution, the link graph and
