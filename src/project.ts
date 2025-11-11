@@ -1,7 +1,13 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { DiagnosticBag, type Diagnostic } from "./diag.ts";
-import { parseFrontmatter, validateFrontmatter } from "./frontmatter.ts";
+import {
+  DEFAULT_DIR,
+  DEFAULT_LANG,
+  parseFrontmatter,
+  validateFrontmatter,
+  type TextDirection,
+} from "./frontmatter.ts";
 import {
   collectLinks,
   blocksToPlainText,
@@ -49,6 +55,10 @@ export interface Page {
   tags: string[];
   draft: boolean;
   updated?: string;
+  /** Language tag for `<html lang>`; defaults to "en". */
+  lang: string;
+  /** Text direction for `<html dir>`; defaults to "ltr". */
+  dir: TextDirection;
   blocks: Block[];
   headings: Heading[];
   codeBlocks: CodeBlockInfo[];
@@ -219,6 +229,8 @@ export function buildPage(relPath: string, source: string, displayPath: string, 
   const tagsValue = frontmatter.data["tags"];
   const tags = Array.isArray(tagsValue) ? tagsValue.filter((tag): tag is string => typeof tag === "string") : [];
   const updated = asString(frontmatter.data["updated"]);
+  const lang = asString(frontmatter.data["lang"]) ?? DEFAULT_LANG;
+  const dir: TextDirection = frontmatter.data["dir"] === "rtl" ? "rtl" : DEFAULT_DIR;
 
   return {
     relPath,
@@ -231,6 +243,8 @@ export function buildPage(relPath: string, source: string, displayPath: string, 
     tags,
     draft: frontmatter.data["draft"] === true,
     ...(updated ? { updated } : {}),
+    lang,
+    dir,
     blocks,
     headings,
     codeBlocks,

@@ -73,7 +73,7 @@ export function renderPage(context: SiteContext, page: Page): string {
   const documentTitle = page.title === context.siteTitle ? page.title : `${page.title} · ${context.siteTitle}`;
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${escapeHtml(page.lang)}" dir="${page.dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

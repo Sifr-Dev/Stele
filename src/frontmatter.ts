@@ -223,7 +223,16 @@ function splitFlowItems(inner: string): unknown[] | string {
   return items;
 }
 
-export const FRONTMATTER_KEYS = ["title", "description", "order", "tags", "draft", "updated"] as const;
+export const FRONTMATTER_KEYS = ["title", "description", "order", "tags", "draft", "updated", "lang", "dir"] as const;
+
+/** Text direction for a page; the `<html dir>` attribute. */
+export type TextDirection = "ltr" | "rtl";
+
+export const DEFAULT_LANG = "en";
+export const DEFAULT_DIR: TextDirection = "ltr";
+
+/** Primary subtag plus optional hyphenated subtags, e.g. "ar", "en-US", "zh-Hant". */
+const LANGUAGE_TAG_PATTERN = /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/;
 
 export interface FrontmatterSchemaIssue {
   field: string;
@@ -270,9 +279,27 @@ export function validateFrontmatter(data: Record<string, unknown>): FrontmatterS
     }
   }
 
+  const lang = data["lang"];
+  if (lang !== undefined && lang !== null) {
+    if (typeof lang !== "string" || !LANGUAGE_TAG_PATTERN.test(lang)) {
+      issues.push({ field: "lang", message: 'must be a language tag such as "en" or "ar"' });
+    }
+  }
+
+  const dir = data["dir"];
+  if (dir !== undefined && dir !== null) {
+    if (dir !== "ltr" && dir !== "rtl") {
+      issues.push({ field: "dir", message: 'must be "ltr" or "rtl"' });
+    }
+  }
+
   for (const key of Object.keys(data)) {
     if (!(FRONTMATTER_KEYS as readonly string[]).includes(key)) {
-      issues.push({ field: key, message: "unknown field; allowed fields are title, description, order, tags, draft, updated" });
+      issues.push({
+        field: key,
+        message:
+          "unknown field; allowed fields are title, description, order, tags, draft, updated, lang, dir",
+      });
     }
   }
 
