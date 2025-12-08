@@ -72,10 +72,15 @@ Frontmatter is required and is validated as a schema:
 | `tags` | string array | no | Free-form, indexed by search |
 | `draft` | boolean | no | Draft pages are built unless `--exclude-drafts` is set |
 | `updated` | `YYYY-MM-DD` | no | Rendered in the page footer |
+| `lang` | string | no | Language tag for `<html lang>`, e.g. `ar`; defaults to `en` |
+| `dir` | `ltr` or `rtl` | no | Text direction for `<html dir>`; defaults to `ltr` |
 
 Unknown fields are errors. Nested maps are rejected; use tags or a separate data
 file instead. Every page must have a unique lowercase kebab-case filename ending
 in `.md`.
+
+A right-to-left page sets `lang: ar` and `dir: rtl`. Fenced code blocks keep
+`direction: ltr`, so commands and source stay readable in Arabic prose.
 
 Markdown support is deliberately small: ATX and setext headings, paragraphs,
 fenced and indented code, ordered and unordered lists, blockquotes, pipe tables,

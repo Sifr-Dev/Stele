@@ -2,6 +2,8 @@
 title: الفحوص
 description: كل تشخيص يصدره Stele، وسببه، وكيفية إصلاحه.
 order: 70
+lang: ar
+dir: rtl
 tags:
   - guide
   - checks
