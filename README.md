@@ -175,7 +175,7 @@ assets/           Negative brand assets used by the READMEs
 
 ```bash
 bun run typecheck          # tsc --noEmit
-bun test                   # 121 tests, 290 assertions, 9 files
+bun test                   # 125 tests, 301 assertions, 9 files
 bun run check              # 10 pages, 39 links, 26 contract checks
 bun run check:fixtures     # 8 pages, 33 links, 33 contract checks
 bun run build              # writes dist/
