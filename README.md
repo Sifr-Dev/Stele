@@ -1,32 +1,32 @@
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/negative-wordmark.svg">
-    <img src="assets/negative-wordmark-void.svg" alt="Negative" width="240">
-  </picture>
-</p>
-
 # Stele
 
-Docs-as-code static site builder that fails when documentation stops matching the product.
+Documentation that fails the build when it stops matching your product. Stele
+turns a folder of Markdown into a static site, then refuses to call it valid
+until links, anchors, headings, frontmatter, code fences, a contract file and
+your OpenAPI routes all agree.
 
 [![CI](https://github.com/Sifr-Dev/Stele/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Stele/actions/workflows/ci.yml)
-[![Bun](https://img.shields.io/badge/Bun-1.4-black)](https://bun.sh)
+[![Bun](https://img.shields.io/badge/Bun-1.1%2B-black)](https://bun.sh)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Language:** **English** | [العربية](README.ar.md)
+**English** | [العربية](README.ar.md)
 
-Stele parses a directory of Markdown files, renders a static HTML site, and then
-refuses to call the result valid until links, anchors, heading ids, the link
-graph, frontmatter, code fences, a declared contract, and OpenAPI routes all
-agree. It is one Bun/TypeScript program with no runtime dependencies: the
-Markdown parser, highlighter, and preview server are local code.
+Requires Bun 1.1 or newer. No runtime dependencies: the Markdown parser,
+highlighter and preview server are local code.
 
 The name is the stone slab a contract was cut into. The tool treats documentation
 the same way: the prose and a machine-readable contract are checked against each
 other on every run.
 
-**Other languages:** [العربية](README.ar.md) — this README and the main docs
-pages are also available in Arabic under [`docs/ar/`](docs/ar/index.md).
+## Install
+
+From source:
+
+```sh
+git clone https://github.com/Sifr-Dev/Stele.git
+cd Stele
+bun install
+```
 
 ## What it does
 
@@ -60,7 +60,7 @@ bun run stele -- build --src fixtures/docs --contract fixtures/docs/stele.contra
 bun run stele -- serve --src fixtures/docs --out .stele/preview
 ```
 
-Observed on the fixture:
+On the eight-page Lumen fixture, `check` and `build` print:
 
 ```console
 $ bun run stele -- check --src fixtures/docs --contract fixtures/docs/stele.contract.json
@@ -168,7 +168,7 @@ fixtures/docs/    the eight-page Lumen fixture, with contract and OpenAPI spec
 fixtures/broken/  a fixture that intentionally fails six structural checks
 tests/            parser, graph, anchor, contract, determinism, and CLI tests
 scripts/          the two-build determinism proof
-assets/           Negative brand assets used by the READMEs
+assets/           brand assets used by the READMEs
 ```
 
 ## Verification
@@ -186,16 +186,17 @@ The docs set is bilingual: `docs/` is English, `docs/ar/` is Arabic, and the
 contract requires both editions to keep the same five pages and the CLI exit
 code section, so a missing translation fails the build instead of drifting.
 
-The suite covers frontmatter parsing and schema failures, the Markdown parser
-and highlighter, slug and anchor allocation, link resolution, the link graph and
-orphans, every contract requirement kind, OpenAPI route matching in both
-directions, deterministic repeated builds, JSON output, exit codes, `--strict`,
-`--no-contract`, and `--exclude-drafts`. `fixtures/broken` is asserted to
-produce exactly six errors: broken link, missing anchor, duplicate heading,
-missing code language, orphan page, and an unknown frontmatter field.
+`fixtures/broken` must produce exactly six errors: a broken link, a missing
+anchor, a duplicate heading, a missing code language, an orphan page, and an
+unknown frontmatter field.
 
-CI runs the same commands on every push and pull request, plus the expected
-failure of the broken fixture, so the failure path is exercised too.
+CI runs these commands on every push and pull request, plus the expected failure
+of the broken fixture, so the failure path is exercised too. The suite covers
+frontmatter parsing and schema failures, the Markdown parser and highlighter,
+slug and anchor allocation, link resolution, the link graph and orphans, every
+contract requirement kind, OpenAPI route matching in both directions,
+deterministic repeated builds, JSON output, exit codes, `--strict`,
+`--no-contract`, and `--exclude-drafts`.
 
 ## Limitations
 
