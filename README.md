@@ -48,8 +48,6 @@ bun install
 ## Quick start
 
 ```bash
-bun install
-
 # Check the eight-page Lumen fixture set
 bun run stele -- check --src fixtures/docs --contract fixtures/docs/stele.contract.json
 
