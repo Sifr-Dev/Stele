@@ -274,8 +274,11 @@ export function validateFrontmatter(data: Record<string, unknown>): FrontmatterS
   if (updated !== undefined && updated !== null) {
     if (typeof updated !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(updated)) {
       issues.push({ field: "updated", message: "must be a YYYY-MM-DD date string" });
-    } else if (Number.isNaN(Date.parse(`${updated}T00:00:00Z`))) {
-      issues.push({ field: "updated", message: `is not a real calendar date: ${updated}` });
+    } else {
+      const parsed = new Date(`${updated}T00:00:00Z`);
+      if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== updated) {
+        issues.push({ field: "updated", message: `is not a real calendar date: ${updated}` });
+      }
     }
   }
 

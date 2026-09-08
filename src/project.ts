@@ -15,7 +15,6 @@ import {
   type Block,
   type CodeBlockNode,
   type FlatLink,
-  type HeadingBlock,
   type MarkdownIssue,
 } from "./markdown.ts";
 import { compareStrings, outputPathFor, urlFor } from "./paths.ts";
@@ -108,11 +107,11 @@ export async function loadProject(options: LoadOptions): Promise<Project> {
   const pagePaths = new Set<string>();
 
   for (const relPath of markdownFiles) {
-    pagePaths.add(relPath);
     const display = join(displayRoot, relPath);
     const source = await readFile(join(root, relPath), "utf8");
     const page = buildPage(relPath, source, display, bag);
     if (page.draft && options.excludeDrafts === true) continue;
+    pagePaths.add(relPath);
     pages.push(page);
   }
 
@@ -169,9 +168,7 @@ export function buildPage(relPath: string, source: string, displayPath: string, 
   const delta = bodyStartLine - 1;
   const blocks = shiftBlocks(parsed.blocks, delta);
   for (const issue of parsed.issues) {
-    const severity = issue.code === "code-fence-unclosed" ? "error" : "error";
-    if (severity === "error") bag.error(issue.code, displayPath, issue.line + delta, issue.message);
-    else bag.warn(issue.code, displayPath, issue.line + delta, issue.message);
+    bag.error(issue.code, displayPath, issue.line + delta, issue.message);
   }
 
   const headings: Heading[] = [];
@@ -217,7 +214,13 @@ export function buildPage(relPath: string, source: string, displayPath: string, 
       }
       seenHeading = true;
     } else if (heading.depth > previousDepth + 1) {
-      bag.warn("heading-level-jump", displayPath, heading.line, `heading jumps from h${previousDepth} to h${heading.depth}`);
+      bag.error(
+        "heading-level-jump",
+        displayPath,
+        heading.line,
+        `heading jumps from h${previousDepth} to h${heading.depth}`,
+        "use consecutive heading levels so the outline stays navigable",
+      );
     }
     previousDepth = heading.depth;
   }

@@ -102,13 +102,13 @@ describe("structure checks", () => {
     expect(report.diagnostics).toEqual([]);
   });
 
-  test("warns on a heading level jump but does not fail", async () => {
+  test("fails on a heading level jump", async () => {
     const root = await makeProject({
       docs: { "index.md": doc("Home", "## Section\n\nText.\n\n#### Jump\n\nBack to [top](#home).") },
     });
     const { report } = await checkProject(root);
-    const warning = report.diagnostics.find((diagnostic) => diagnostic.code === "heading-level-jump");
-    expect(warning?.severity).toBe("warning");
+    const error = report.diagnostics.find((diagnostic) => diagnostic.code === "heading-level-jump");
+    expect(error?.severity).toBe("error");
   });
 
   test("reports file names outside the kebab-case policy", async () => {

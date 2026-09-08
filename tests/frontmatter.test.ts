@@ -106,9 +106,12 @@ describe("validateFrontmatter", () => {
   });
 
   test("rejects impossible dates and long descriptions", () => {
-    const issues = validateFrontmatter({ ...valid, updated: "2026-13-40", description: "x".repeat(201) });
-    expect(issues.map((issue) => issue.field)).toContain("updated");
-    expect(issues.map((issue) => issue.field)).toContain("description");
+    const outOfRange = validateFrontmatter({ ...valid, updated: "2026-13-40", description: "x".repeat(201) });
+    expect(outOfRange.map((issue) => issue.field)).toContain("updated");
+    expect(outOfRange.map((issue) => issue.field)).toContain("description");
+
+    const shortMonth = validateFrontmatter({ ...valid, updated: "2026-02-30" });
+    expect(shortMonth.map((issue) => issue.field)).toContain("updated");
   });
 
   test("rejects non-integer order and non-array tags", () => {
