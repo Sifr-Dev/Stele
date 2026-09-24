@@ -35,7 +35,7 @@
     {
       "page": "reference/cli.md",
       "language": "console",
-      "contains": ["stele check: ok — 8 pages, 33 links, 33 contract checks"],
+      "contains": ["stele check: ok - 8 pages, 33 links, 33 contract checks"],
       "minCount": 2
     },
     {
