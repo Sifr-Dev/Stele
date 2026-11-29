@@ -112,3 +112,5 @@ stele serve --src docs --out .stele/preview --port 4173
 
 اقرأ [الفحوص](checks.md) لمعرفة ما يُفشل البناء، أو انتقل مباشرة إلى
 [صيغة العقد](contracts.md).
+
+- [نسخة البدء بالإنجليزية](../../guide/getting-started.md)
