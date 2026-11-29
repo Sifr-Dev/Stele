@@ -19,7 +19,7 @@
 اعتبار الناتج صالحًا حتى تتفق الروابط والمراسي ومعرّفات العناوين ورسم الروابط
 وfrontmatter وسياجات الشيفرة والعقد المعلن ومسارات OpenAPI. وهو برنامج واحد
 مكتوب بـ Bun وTypeScript بلا اعتمادات وقت تشغيل: محلّل Markdown والمُلوّن وخادم
-المعاينة شيفرة محلية داخل المستودع.
+المعاينة — كلها شيفرة محلية داخل المستودع.
 
 الاسم مأخوذ من اللوح الحجري الذي كان يُنقش عليه العقد، والأداة تعامل التوثيق
 بالمنطق ذاته: يُقارَن النثر بعقد قابل للقراءة آليًا في كل تشغيل.
@@ -64,7 +64,7 @@ stele build: 8 pages, 33 links, 33 contract checks, 0 errors, 0 warnings
 stele build: wrote 12 files (75.3 KiB) to dist
 ```
 
-يكتب البناء اثني عشر ملفًا متتبَّعًا: ثماني صفحات HTML، و`_stele/style.css`،
+اثني عشر ملفًا يكتبه البناء: ثماني صفحات HTML، و`_stele/style.css`،
 و`_stele/search.js`، و`_stele/search-index.json`، ونسخة من
 `assets/sample-events.jsonl`. أما الملف الثالث عشر، `.stele-manifest.json`،
 فيسجّل ما ولّدته الأداة، حتى تُحذف الصفحات القديمة دون المساس بأي ملف لم تكتبه.
@@ -140,7 +140,7 @@ stele check: failed — 3 pages, 3 links, 6 errors, 0 warnings
 | معرّفات العناوين | عنوانان في صفحة واحدة يولّدان المعرّف نفسه | `duplicate-heading` |
 | رسم الروابط | صفحة لا يمكن الوصول إليها من `index.md`، أو غياب `index.md` | `orphan-page`, `missing-index` |
 | frontmatter | حقل مطلوب ناقص، أو حقل غير معروف، أو YAML خارج المجموعة المدعومة | `frontmatter-missing`, `frontmatter-invalid`, `frontmatter-parse` |
-| أسماء الملفات | صفحة ليست `.md` بأحرف صغيرة kebab-case | `filename-policy` |
+| أسماء الملفات | صفحة ليست `.md` بأحرف صغيرة ودون kebab-case | `filename-policy` |
 | سياجات الشيفرة | سياج بلا لغة، أو لغة غير معروفة، أو بيانات وصفية تالفة، أو سياج غير مغلق | `code-language-missing`, `code-language-unknown`, `code-meta-invalid`, `code-fence-unclosed` |
 | العقد | صفحة أو عنوان أو أمر أو مقتطف مطلوب غائب | `contract-page-missing`, `contract-heading-missing`, `contract-command-missing`, `contract-code-block-*` |
 | OpenAPI | مسار موثّق غير موجود في المواصفة، أو مسار في المواصفة غير موثّق | `openapi-route-unknown`, `openapi-route-undocumented` |
@@ -275,8 +275,8 @@ assets/           شعار Negative المستخدم في هذا الملف
 
 هذه قيود معلنة لا مخفية:
 
-- **Markdown مجموعة فرعية.** عناوين ATX وsetext، وفقرات، وشيفرة مسيّجة
-  وبمسافة بادئة، وقوائم، واقتباسات، وجداول، وخطوط فاصلة، وروابط، وصور، وشيفرة
+- **Markdown مجموعة فرعية.** عناوين ATX وsetext، وفقرات، وكتل شيفرة محوَّطة بسياج
+  (fenced) وبمسافة بادئة، وقوائم، واقتباسات، وجداول، وخطوط فاصلة، وروابط، وصور، وشيفرة
   داخلية، وتشديد، وشطب، وروابط تلقائية. HTML الخام يُهرَّب ولا يُعرض، ولا
   توجد حواشٍ ولا قوائم تعريف ولا MDX.
 - **frontmatter مجموعة فرعية من YAML.** قيم مسطّحة ومصفوفات انسيابية ومصفوفات
