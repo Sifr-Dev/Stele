@@ -40,6 +40,13 @@ const pages = {
   "stele.contract.json": '{"version":1}',
 };
 
+const localePages = {
+  "index.md": doc("Home", "Read the [guide](guide/install.md).\n\n```ts\nconst home = true;\n```"),
+  "guide/install.md": doc("Install", "English page.\n\n```ts\nconst install = true;\n```"),
+  "ar/index.md": doc("الصفحة الرئيسية", "اقرأ [الدليل](guide/install.md).\n\n```ts\nconst home = true;\n```", "lang: ar\ndir: rtl\n"),
+  "ar/guide/install.md": doc("التثبيت", "صفحة عربية.\n\n```bash\nstele build\n```", "lang: ar\ndir: rtl\n"),
+};
+
 describe("site build", () => {
   test("writes HTML, assets, and a search index", async () => {
     const root = await makeProject({ docs: pages });
@@ -74,6 +81,33 @@ describe("site build", () => {
     const install = await readFile(join(out, "guide/install.html"), "utf8");
     expect(install.match(/<h1>/g)).toHaveLength(1);
     expect(install).toContain('class="nav-link active" href="install.html" aria-current="page"');
+  });
+
+  test("sets lang and dir on <html> from frontmatter, defaulting to en/ltr", async () => {
+    const root = await makeProject({ docs: localePages });
+    const out = join(root, "dist");
+    await buildFrom(root, out);
+
+    const english = await readFile(join(out, "guide/install.html"), "utf8");
+    expect(english).toContain('<!doctype html>\n<html lang="en" dir="ltr">');
+
+    const arabic = await readFile(join(out, "ar/guide/install.html"), "utf8");
+    expect(arabic).toContain('<!doctype html>\n<html lang="ar" dir="rtl">');
+    expect(arabic).not.toContain('lang="en"');
+  });
+
+  test("keeps fenced code blocks left-to-right on a right-to-left page", async () => {
+    const root = await makeProject({ docs: localePages });
+    const out = join(root, "dist");
+    await buildFrom(root, out);
+
+    const arabic = await readFile(join(out, "ar/guide/install.html"), "utf8");
+    expect(arabic).toContain('<pre class="code"><code class="language-bash">');
+    expect(arabic).not.toContain('<pre class="code" dir="rtl"');
+
+    const css = await readFile(join(out, "_stele/style.css"), "utf8");
+    expect(css).toMatch(/pre\.code[^{}]*\{[^}]*direction:\s*ltr/);
+    expect(css).toMatch(/pre\.code[^{}]*\{[^}]*text-align:\s*left/);
   });
 
   test("writes a nested section index as <section>/index.html", async () => {

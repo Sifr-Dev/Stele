@@ -116,4 +116,15 @@ describe("validateFrontmatter", () => {
     expect(issues.map((issue) => issue.field)).toContain("order");
     expect(issues.map((issue) => issue.field)).toContain("tags");
   });
+
+  test("accepts lang and dir", () => {
+    expect(validateFrontmatter({ ...valid, lang: "ar", dir: "rtl" })).toEqual([]);
+    expect(validateFrontmatter({ ...valid, lang: "en-US", dir: "ltr" })).toEqual([]);
+  });
+
+  test("rejects a malformed lang and an unknown dir", () => {
+    const issues = validateFrontmatter({ ...valid, lang: "arabic docs", dir: "right" });
+    expect(issues.map((issue) => issue.field)).toContain("lang");
+    expect(issues.map((issue) => issue.field)).toContain("dir");
+  });
 });

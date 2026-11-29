@@ -210,6 +210,14 @@ pre.code code {
   white-space: pre;
 }
 
+/* Code is read left-to-right even when the page is right-to-left. */
+pre.code,
+pre.code code {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
 .code-block { margin: 0 0 1.2rem; }
 .code-block figcaption {
   font-family: var(--mono);
