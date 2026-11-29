@@ -2,6 +2,8 @@
 title: مرجع سطر الأوامر
 description: الأوامر والرايات ورموز الخروج والمخرجات المرصودة لأداة stele.
 order: 90
+lang: ar
+dir: rtl
 tags:
   - reference
   - arabic

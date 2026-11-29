@@ -2,6 +2,8 @@
 title: العقود
 description: مخطط stele.contract.json وقواعد المطابقة والتحقّق من مسارات OpenAPI.
 order: 80
+lang: ar
+dir: rtl
 tags:
   - guide
   - contract

@@ -2,6 +2,8 @@
 title: Stele — التوثيق كشيفرة
 description: مولّد موقع ثابت يرفض إخراج أي توثيق لا يطابق الروابط والمراسي والعقد المعلن.
 order: 50
+lang: ar
+dir: rtl
 tags:
   - overview
   - arabic
