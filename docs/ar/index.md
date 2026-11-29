@@ -54,10 +54,10 @@ bun run stele -- serve --src fixtures/docs --out .stele/preview
 ## الأوامر
 
 ```bash title="نقاط الدخول الأربع"
-stele check       # فحص فقط، دون كتابة أي ملف
-stele build       # فحص ثم كتابة الموقع
-stele serve       # فحص وبناء ثم معاينة محلية
-stele version     # طباعة الإصدار
+stele check       # verify only, writes nothing
+stele build       # verify, then write the site
+stele serve       # verify, build, then preview locally
+stele version     # print the version
 ```
 
 ينفّذ الأمران `build` و`serve` الفحوص نفسها التي ينفّذها `check`، وأي فشل يعني
