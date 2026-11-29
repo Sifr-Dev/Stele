@@ -26,7 +26,7 @@ export function outputPathFor(relPath: string): string {
   if (!relPath.endsWith(".md")) return relPath;
   const withoutExtension = relPath.slice(0, -3);
   if (withoutExtension === "index") return "index.html";
-  if (withoutExtension.endsWith("/index")) return `${withoutExtension.slice(0, -6)}index.html`;
+  if (withoutExtension.endsWith("/index")) return `${withoutExtension.slice(0, -6)}/index.html`;
   return `${withoutExtension}.html`;
 }
 
