@@ -1,0 +1,34 @@
+{
+  "name": "stele",
+  "version": "0.1.0",
+  "description": "Docs-as-code static site builder with link, anchor, and contract checks.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mohamed Salahi <264395179+mohamedsalahi@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sifr-Dev/Stele.git"
+  },
+  "bin": {
+    "stele": "./src/cli.ts"
+  },
+  "engines": {
+    "bun": ">=1.1"
+  },
+  "scripts": {
+    "stele": "bun src/cli.ts",
+    "build": "bun src/cli.ts build --src docs --out dist",
+    "check": "bun src/cli.ts check --src docs --contract stele.contract.json",
+    "check:fixtures": "bun src/cli.ts check --src fixtures/docs --contract fixtures/docs/stele.contract.json",
+    "check:broken": "bun src/cli.ts check --src fixtures/broken --no-contract",
+    "check:external": "bun src/cli.ts check --src docs --contract stele.contract.json --external",
+    "check:determinism": "bun scripts/determinism.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "verify": "bun run typecheck && bun run test && bun run check && bun run check:fixtures && bun run build && bun run check:determinism"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

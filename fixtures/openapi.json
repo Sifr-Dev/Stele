@@ -1,0 +1,86 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Lumen API",
+    "version": "1.4.0",
+    "description": "Usage ingestion and quota read API. Used by the Stele fixture docs."
+  },
+  "servers": [{ "url": "https://api.lumen.example" }],
+  "paths": {
+    "/v1/usage": {
+      "post": {
+        "operationId": "recordUsage",
+        "summary": "Record a usage event",
+        "tags": ["usage"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UsageEvent" }
+            }
+          }
+        },
+        "responses": {
+          "202": { "description": "Event accepted" },
+          "401": { "description": "Invalid key" },
+          "422": { "description": "Event failed validation" },
+          "429": { "description": "Quota exhausted or rate limited" }
+        }
+      }
+    },
+    "/v1/quotas/{project}": {
+      "get": {
+        "operationId": "getQuota",
+        "summary": "Read quota state for a project",
+        "tags": ["quotas"],
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Quota state" },
+          "401": { "description": "Invalid key" },
+          "404": { "description": "Unknown project" }
+        }
+      }
+    },
+    "/v1/events/{event_id}": {
+      "get": {
+        "operationId": "getEvent",
+        "summary": "Fetch one event",
+        "tags": ["events"],
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Stored event" },
+          "404": { "description": "Unknown event" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UsageEvent": {
+        "type": "object",
+        "required": ["project", "meter", "quantity"],
+        "properties": {
+          "project": { "type": "string" },
+          "meter": { "type": "string" },
+          "quantity": { "type": "number" },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "idempotency_key": { "type": "string" }
+        }
+      }
+    }
+  }
+}
