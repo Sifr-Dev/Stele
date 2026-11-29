@@ -5,13 +5,19 @@
     "guide/getting-started.md",
     "guide/checks.md",
     "guide/contracts.md",
-    "reference/cli.md"
+    "reference/cli.md",
+    "ar/index.md",
+    "ar/guide/getting-started.md",
+    "ar/guide/checks.md",
+    "ar/guide/contracts.md",
+    "ar/reference/cli.md"
   ],
   "requiredHeadings": [
     { "page": "guide/getting-started.md", "heading": "Write a page", "depth": 2 },
     { "page": "guide/checks.md", "heading": "Broken links", "depth": 2 },
     { "page": "guide/contracts.md", "heading": "Contract file", "depth": 2 },
-    { "page": "reference/cli.md", "heading": "Exit codes", "depth": 2 }
+    { "page": "reference/cli.md", "heading": "Exit codes", "depth": 2 },
+    { "page": "ar/reference/cli.md", "heading": "رموز الخروج", "depth": 2 }
   ],
   "requiredCommands": [
     { "command": "bun install" },

@@ -18,6 +18,9 @@ The name is the stone slab a contract was cut into. The tool works the same way:
 the documentation and the machine-readable contract are checked against each
 other on every run.
 
+**Other languages:** [العربية](ar/index.md) — the same documentation set in
+Arabic, checked by the same build.
+
 ## Quick start
 
 ```bash
@@ -73,3 +76,4 @@ output is written. Pass `--no-check` only when debugging the renderer.
 - [Understand every check](guide/checks.md#broken-links)
 - [Write a contract](guide/contracts.md#contract-file)
 - [CLI reference](reference/cli.md#exit-codes)
+- [التوثيق بالعربية](ar/index.md)
