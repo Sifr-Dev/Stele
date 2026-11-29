@@ -12,7 +12,7 @@ updated: 2026-11-28
 Stele parses a directory of Markdown files, turns it into a static site, and
 refuses to call the result valid until links, anchors, frontmatter, code blocks,
 declared contracts, and OpenAPI routes all agree. It is a single Bun/TypeScript
-binary with no runtime dependencies and no build-time framework.
+program with no runtime dependencies and no build-time framework.
 
 The name is the stone slab a contract was cut into. The tool works the same way:
 the documentation and the machine-readable contract are checked against each
