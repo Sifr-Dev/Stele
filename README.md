@@ -186,14 +186,17 @@ The docs set is bilingual: `docs/` is English, `docs/ar/` is Arabic, and the
 contract requires both editions to keep the same five pages and the CLI exit
 code section, so a missing translation fails the build instead of drifting.
 
+`fixtures/broken` must produce exactly six errors: a broken link, a missing
+anchor, a duplicate heading, a missing code language, an orphan page, and an
+unknown frontmatter field.
+
 CI runs these commands on every push and pull request, plus the expected failure
 of the broken fixture, so the failure path is exercised too. The suite covers
 frontmatter parsing and schema failures, the Markdown parser and highlighter,
 slug and anchor allocation, link resolution, the link graph and orphans, every
 contract requirement kind, OpenAPI route matching in both directions,
 deterministic repeated builds, JSON output, exit codes, `--strict`,
-`--no-contract`, and `--exclude-drafts`. See
-[`docs/VERIFICATION.md`](docs/VERIFICATION.md) for what each command checks.
+`--no-contract`, and `--exclude-drafts`.
 
 ## Limitations
 
