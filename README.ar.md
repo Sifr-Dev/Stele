@@ -1,36 +1,24 @@
-<p align="right">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/negative-wordmark.svg">
-    <img src="assets/negative-wordmark-void.svg" alt="Negative" width="240">
-  </picture>
-</p>
-
 # Stele
 
-مولّد موقع ثابت للتوثيق كشيفرة، يفشل عندما يتوقّف التوثيق عن مطابقة المنتج.
+توثيق يُفشل البناء عندما يتوقف عن مطابقة منتجك. يحوّل Stele مجلدًا من ملفات
+Markdown إلى موقع ثابت، ثم يرفض اعتباره سليمًا حتى تتفق الروابط والمراسي
+والعناوين والبيانات الأمامية وكتل الشيفرة وملف العقد ومسارات OpenAPI.
 
 [![CI](https://github.com/Sifr-Dev/Stele/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Stele/actions/workflows/ci.yml)
-[![Bun](https://img.shields.io/badge/Bun-1.4-black)](https://bun.sh)
+[![Bun](https://img.shields.io/badge/Bun-1.1%2B-black)](https://bun.sh)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**اللغة:** **العربية** | [English](README.md)
+**العربية** | [English](README.md)
 
-يقرأ `Stele` مجلدًا من ملفات Markdown، ويحوّله إلى موقع HTML ثابت، ثم يرفض
-اعتبار الناتج صالحًا حتى تتفق الروابط والمراسي ومعرّفات العناوين ورسم الروابط
-وfrontmatter وسياجات الشيفرة والعقد المعلن ومسارات OpenAPI. وهو برنامج واحد
-مكتوب بـ Bun وTypeScript بلا اعتمادات وقت تشغيل: محلّل Markdown والمُلوّن وخادم
-المعاينة — كلها شيفرة محلية داخل المستودع.
+يتطلب Bun بإصدار 1.1 أو أحدث، وبلا اعتماديات وقت التشغيل: محلّل Markdown
+والمُلوّن وخادم المعاينة كلها شيفرة محلية داخل المستودع.
 
 الاسم مأخوذ من اللوح الحجري الذي كان يُنقش عليه العقد، والأداة تعامل التوثيق
 بالمنطق ذاته: يُقارَن النثر بعقد قابل للقراءة آليًا في كل تشغيل.
 
-## التثبيت والإعداد
+## التثبيت
 
-المتطلبات:
-
-- Bun بإصدار 1.1 أو أحدث (CI يستخدم 1.4.4).
-- مجلد توثيق يحتوي على `index.md` على الأقل.
-- اختياريًا ملف عقد باسم `stele.contract.json` في جذر المستودع.
+من المصدر:
 
 ```bash
 git clone https://github.com/Sifr-Dev/Stele.git
@@ -53,7 +41,7 @@ bun run stele -- serve --src fixtures/docs --out .stele/preview
 الأمر الأول يفحص مجموعة `Lumen` التجريبية المكوّنة من ثماني صفحات، والثاني يكتب
 الموقع الثابت، والثالث يعرضه على `http://127.0.0.1:4173/`.
 
-المخرجات المرصودة على المجموعة التجريبية:
+المخرجات على المجموعة التجريبية:
 
 ```console
 $ bun run stele -- check --src fixtures/docs --contract fixtures/docs/stele.contract.json
@@ -180,7 +168,7 @@ fixtures/docs/    مجموعة Lumen، بثماني صفحات مع عقد وم�
 fixtures/broken/  مجموعة تفشل عمدًا في ستة فحوص بنيوية
 tests/            اختبارات المحلّل والرسم والمراسي والعقد والحتمية وCLI
 scripts/          إثبات حتمية البناء ببناءين متتاليين
-assets/           شعار Negative المستخدم في هذا الملف
+assets/           صور README
 ```
 
 تفاصيل تنفيذية مهمة:
@@ -318,12 +306,5 @@ assets/           شعار Negative المستخدم في هذا الملف
 
 MIT. راجع [LICENSE](LICENSE).
 
-المؤلف: Mohamed Salahi
+المؤلف: Mohamed Salahy
 `264395179+mohamedsalahi@users.noreply.github.com`
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/negative-wordmark.svg">
-    <img src="assets/negative-wordmark-void.svg" alt="Negative" width="200">
-  </picture>
-</p>

@@ -4,7 +4,7 @@
   "description": "Docs-as-code static site builder with link, anchor, and contract checks.",
   "type": "module",
   "license": "MIT",
-  "author": "Mohamed Salahi <264395179+mohamedsalahi@users.noreply.github.com>",
+  "author": "Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>",
   "repository": {
     "type": "git",
     "url": "https://github.com/Sifr-Dev/Stele.git"
