@@ -4,7 +4,7 @@ description: A docs-as-code build that fails when documentation stops matching t
 order: 0
 tags:
   - overview
-updated: 2026-11-28
+updated: 2026-12-02
 ---
 
 # Stele
@@ -18,7 +18,7 @@ The name is the stone slab a contract was cut into. The tool works the same way:
 the documentation and the machine-readable contract are checked against each
 other on every run.
 
-**Other languages:** [العربية](ar/index.md) — the same documentation set in
+**Other languages:** [العربية](ar/index.md), the same documentation set in
 Arabic, checked by the same build.
 
 ## Quick start
@@ -39,7 +39,7 @@ static site. The third serves it on `http://127.0.0.1:4173/`.
 | --- | --- |
 | Links | an internal target is missing or escapes the docs root |
 | Anchors | a `#fragment` does not match a heading id on the target page |
-| Structure | two headings produce the same id, or a page is unreachable from `index.md` |
+| Structure | two headings produce the same id, a heading skips a level, or a page is unreachable from `index.md` |
 | Frontmatter | a required field is missing or an unknown field appears |
 | Code blocks | a fence has no language or an unsupported one |
 | Contract | a required page, heading, command or code snippet is absent |
@@ -47,8 +47,8 @@ static site. The third serves it on `http://127.0.0.1:4173/`.
 | External links | optional: a remote URL fails or returns a hard error status |
 
 Every failure carries a stable code such as `broken-link` or
-`contract-heading-missing`, a file, and a line. The full list is in
-[Checks](guide/checks.md).
+`contract-heading-missing`, the file it belongs to, and a line where the defect
+has a source line. The full list is in [Checks](guide/checks.md).
 
 ## Commands
 

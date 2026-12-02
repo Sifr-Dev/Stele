@@ -4,7 +4,7 @@ description: Create a docs directory, write a page, and produce a deterministic 
 order: 10
 tags:
   - guide
-updated: 2026-11-27
+updated: 2026-12-02
 ---
 
 # Getting started
@@ -69,15 +69,15 @@ Frontmatter is required and is validated as a schema:
 | `title` | string | yes | 1-120 characters; used in navigation and `<title>` |
 | `description` | string | yes | 1-200 characters; used for search and meta description |
 | `order` | integer | yes | 0-9999; lower numbers sort first |
-| `tags` | string array | no | Free-form, indexed by search |
-| `draft` | boolean | no | Draft pages are built unless `--exclude-drafts` is set |
+| `tags` | string array | no | Validated; not rendered or indexed |
+| `draft` | boolean | no | Built by default; `--exclude-drafts` removes it and makes links to it fail |
 | `updated` | `YYYY-MM-DD` | no | Rendered in the page footer |
 | `lang` | string | no | Language tag for `<html lang>`, e.g. `ar`; defaults to `en` |
 | `dir` | `ltr` or `rtl` | no | Text direction for `<html dir>`; defaults to `ltr` |
 
 Unknown fields are errors. Nested maps are rejected; use tags or a separate data
-file instead. Every page must have a unique lowercase kebab-case filename ending
-in `.md`.
+file instead. A page filename must end in `.md`, start with a lowercase letter or
+digit, and contain only lowercase letters, digits, dots, underscores and hyphens.
 
 A right-to-left page sets `lang: ar` and `dir: rtl`. Fenced code blocks keep
 `direction: ltr`, so commands and source stay readable in Arabic prose.
@@ -99,10 +99,11 @@ The build writes:
 - one HTML file per page, preserving the directory structure
 - `_stele/style.css` and `_stele/search.js`
 - `_stele/search-index.json`
-- every non-Markdown file from the docs directory, preserving paths
+- every other non-Markdown file from the docs directory, preserving paths, except
+  the contract and the generated manifest
 - `.stele-manifest.json`, which records what was generated
 
-A heading whose text matches the frontmatter title is not rendered twice: the
+A leading `h1` whose text matches the frontmatter title is not rendered twice: the
 template supplies the page `<h1>` and the duplicate body heading is skipped.
 
 ## Next steps

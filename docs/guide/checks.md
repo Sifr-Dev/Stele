@@ -5,7 +5,7 @@ order: 20
 tags:
   - guide
   - checks
-updated: 2026-11-28
+updated: 2026-12-02
 ---
 
 # Checks
@@ -55,6 +55,13 @@ heading and points at the first occurrence. Renaming the heading or adding an
 explicit id fixes it. This is stricter than GitHub, which silently suffixes the
 id; a silently changing anchor is not acceptable in a contract-checked docs set.
 
+## Heading levels
+
+A heading may increase by one level at a time. A jump from `h2` to `h4` fails with
+`heading-level-jump`, because the generated table of contents and the document
+outline would both skip a level. Decreasing depth is unrestricted. A first heading
+that is not `h1` is the `heading-start-depth` warning.
+
 ## Orphan pages
 
 A page is reachable when following internal page links from `index.md` reaches
@@ -78,8 +85,8 @@ description. A file without a frontmatter block fails with `frontmatter-missing`
 
 Each fence must declare a language. Missing languages fail with
 `code-language-missing`; unknown languages fail with `code-language-unknown`.
-Supported languages: `text`, `bash`/`sh`/`zsh`, `console`, `json`, `ts`, `js`,
-`http`, `yaml`, `toml`, `sql`, `diff` and their aliases.
+Supported languages: `text`, `bash`/`sh`/`zsh`/`shell`, `console`, `json`, `ts`,
+`js`, `http`, `yaml`, `toml`, `sql`, `diff` and their aliases.
 
 Fence metadata is `key=value` or a bare flag, e.g.:
 
@@ -92,18 +99,19 @@ Stele parses the metadata for contract matching and duplicate-key detection.
 
 ## Contract and OpenAPI failures
 
-Contract diagnostics are reported against the contract file because the missing
-element is a requirement, not a page defect. OpenAPI route mismatches are
-reported against the spec for undocumented routes and against the page for
-unknown documented routes. The next page covers the
+Contract pages, headings and commands are reported against the contract file
+because the missing element is a requirement, not a page defect. Missing or
+incomplete code blocks are reported against the page that should contain them.
+OpenAPI route mismatches are reported against the spec for undocumented routes and
+against the page for unknown documented routes. The next page covers the
 [contract format](contracts.md#contract-file).
 
 ## External links
 
 `--external` probes each unique `http(s)` URL once with `HEAD`, falling back to
-`GET` on `405`/`501`. A run fails on network errors, `4xx` and `5xx`. `401`,
-`403` and `429` are warnings (`external-link-unverified`) because they usually
-mean authentication or rate limiting rather than a dead link.
+`GET` on `405`/`501`. A run fails on network errors and hard `4xx` and `5xx`
+statuses. `401`, `403` and `429` are warnings (`external-link-unverified`) because
+they usually mean authentication or rate limiting rather than a dead link.
 
 External checks are off by default: CI should not fail because a third-party
 site is slow. The timeout is 8 seconds with six concurrent requests.
@@ -113,7 +121,6 @@ site is slow. The timeout is 8 seconds with six concurrent requests.
 Warnings do not fail a run unless `--strict` is set:
 
 - `heading-start-depth`: the first heading is not `h1`
-- `heading-level-jump`: a heading skips a level
 - `external-link-unverified`: a remote URL returned an authentication or rate-limit status
 - `contract-unknown-key`: the contract contains an unrecognized top-level key
 

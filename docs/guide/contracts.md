@@ -5,7 +5,7 @@ order: 30
 tags:
   - guide
   - contract
-updated: 2026-11-28
+updated: 2026-12-02
 ---
 
 # Contracts
@@ -54,14 +54,16 @@ contract and OpenAPI checks entirely.
 | `openapi` | object | no | OpenAPI document to cross-check routes against |
 
 Unknown top-level keys are warnings, so a typo does not silently disable a
-section without notice. Diagnostics reference the contract file for missing
-requirements.
+section without notice. Missing pages, headings and commands are reported against
+the contract file. Missing or incomplete code blocks are reported against the
+page that should contain them.
 
 ## Required pages
 
-Entries are docs-relative paths. Paths starting with `/` or containing `..` are
-rejected as invalid. A required page that is a draft still counts if drafts are
-built, which is the default.
+Entries are docs-relative paths. Paths starting with `/` and paths that climb
+above the docs root are rejected as invalid. A required page that is a draft
+counts when drafts are part of the build, which is the default. With
+`--exclude-drafts`, the page is absent from the build and the requirement fails.
 
 ## Required headings
 
@@ -71,15 +73,14 @@ level does not satisfy a requirement with `depth`.
 
 ## Required commands
 
-Commands are matched as substrings against the text of `bash`, `sh`, `zsh` and
-`console` blocks. Leading `$ `, `# ` or `> ` prompts are stripped line by line
-before matching, so a console transcript and a copy-paste command are treated
-equally.
+Commands are matched as substrings against the text of `bash`, `sh`, `zsh`,
+`shell` and `console` blocks. Leading `$ `, `# ` or `> ` prompts are stripped
+line by line before matching, so a console transcript and a copy-paste command
+are treated equally.
 
-Matching is exact for the rest of the line, including flags. To require a
-command only on one page, set `page`; omit it to allow the command anywhere in
-the docs. Stele checks that the command appears in the text; it never executes
-it.
+The match is a substring of the block text, including flags. To require a command
+only on one page, set `page`; omit it to allow the command anywhere in the docs.
+Stele checks that the command appears in the text; it never executes it.
 
 ## Code blocks
 
@@ -111,8 +112,8 @@ same highlighter. A block that exists but lacks a required snippet fails with
 3.x JSON with `info`, `paths`, responses on every operation, and declared path
 parameters. Stele reports `openapi-invalid` for structural problems.
 
-Routes are documented in fenced `http` blocks whose first non-empty line is
-`METHOD /path`:
+Routes are documented in fenced `http` blocks whose first non-empty, non-comment
+line is `METHOD /path`:
 
 ```http title="A documented route"
 GET /v1/quotas/{project}
