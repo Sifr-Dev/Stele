@@ -179,7 +179,7 @@ const RULES: Record<string, Rule[]> = {
     { kind: "str", pattern: /'[^']*'/y },
     { kind: "num", pattern: /\b\d+(?:\.\d+)?\b/y },
     { kind: "kw", pattern: /\b(?:true|false)\b/y },
-    { kind: "punc", pattern: /[\[\]{},.=]/y },
+    { kind: "punc", pattern: /[{}[\],.=]/y },
   ],
   sql: [
     { kind: "com", pattern: /--[^\n]*/y },
