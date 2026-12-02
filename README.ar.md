@@ -134,8 +134,8 @@ stele check: failed — 3 pages, 3 links, 6 errors, 0 warnings
 | OpenAPI | مسار موثّق غير موجود في المواصفة، أو مسار في المواصفة غير موثّق | `openapi-route-unknown`, `openapi-route-undocumented` |
 | الروابط الخارجية | اختياريًا مع `--external`: رابط بعيد فشل أو أعاد `4xx`/`5xx` | `external-link-failed` |
 
-التحذيرات — مثل تخطّي مستوى عنوان، أو رابط خارجي غير مؤكَّد، أو مفتاح عقد غير
-معروف — لا تُفشل التشغيل إلا مع `--strict`. التشخيصات مرتّبة حسب الملف ثم
+التحذيرات، مثل تخطّي مستوى عنوان أو رابط خارجي غير مؤكَّد أو مفتاح عقد غير معروف،
+لا تُفشل التشغيل إلا مع `--strict`. التشخيصات مرتّبة حسب الملف ثم
 السطر ثم الرمز، فتبقى المخرجات مستقرة بين التشغيلات.
 
 ## البنية والتطبيق
@@ -252,12 +252,12 @@ assets/           صور README
 
 الوثائق الإنجليزية هي المرجع الأساسي:
 
-- [README](README.md)
-- [Docs index](docs/index.md)
-- [Getting started](docs/guide/getting-started.md)
-- [Checks](docs/guide/checks.md)
-- [Contracts](docs/guide/contracts.md)
-- [CLI reference](docs/reference/cli.md)
+- [نظرة عامة](README.md)
+- [فهرس الوثائق](docs/index.md)
+- [ابدأ العمل](docs/guide/getting-started.md)
+- [الفحوص](docs/guide/checks.md)
+- [العقود](docs/guide/contracts.md)
+- [مرجع سطر الأوامر](docs/reference/cli.md)
 
 ## القيود
 
@@ -289,7 +289,7 @@ assets/           صور README
 | --- | --- |
 | `bun run typecheck` | `tsc --noEmit` |
 | `bun test` | 125 اختبارًا و301 تحقّقًا في 9 ملفات |
-| `bun run check` | 10 صفحات و39 رابطًا و26 شرط عقد |
+| `bun run check` | 10 صفحات و40 رابطًا و26 شرط عقد |
 | `bun run check:fixtures` | 8 صفحات و33 رابطًا و33 شرط عقد |
 | `bun run build` | كتابة `dist/` |
 | `bun run check:determinism` | تطابق 13 ملفًا بايتًا ببايت بين بناءين |
