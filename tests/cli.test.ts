@@ -57,12 +57,29 @@ describe("stele check", () => {
 
   test("treats warnings as failures under --strict", async () => {
     const root = await makeProject({
-      docs: { "index.md": doc("Home", "Intro.\n\n## Section\n\n#### Jump") },
+      docs: {
+        "index.md": "---\ntitle: Home\ndescription: Home page.\norder: 1\n---\n\n## Section\n\nText.\n",
+      },
     });
     expect((await runCli(["check"], root)).code).toBe(0);
     const strict = await runCli(["check", "--strict"], root);
     expect(strict.code).toBe(1);
-    expect(strict.stdout).toContain("heading-level-jump");
+    expect(strict.stdout).toContain("heading-start-depth");
+  });
+
+  test("--quiet suppresses warnings and success summaries", async () => {
+    const root = await makeProject({
+      docs: {
+        "index.md": "---\ntitle: Home\ndescription: Home page.\norder: 1\n---\n\n## Section\n\nText.\n",
+      },
+    });
+    const checked = await runCli(["check", "--quiet"], root);
+    expect(checked.code).toBe(0);
+    expect(checked.stdout).toBe("");
+
+    const built = await runCli(["build", "--quiet"], root);
+    expect(built.code).toBe(0);
+    expect(built.stdout).toBe("");
   });
 
   test("skips contract checks with --no-contract", async () => {
@@ -81,6 +98,17 @@ describe("stele check", () => {
     const result = await runCli(["check", "--contract", "nope.json"], root);
     expect(result.code).toBe(2);
     expect(result.stderr).toContain("contract file not found");
+  });
+
+  test("treats an unreadable contract as a configuration failure", async () => {
+    const root = await makeProject({
+      docs: { "index.md": doc("Home", "Text.") },
+      extras: { "stele.contract.json": "{ not json" },
+    });
+    const result = await runCli(["check"], root);
+    expect(result.code).toBe(2);
+    expect(result.stdout).toContain("contract-invalid");
+    expect(result.stdout).toContain("contract could not be loaded");
   });
 });
 
@@ -109,7 +137,7 @@ describe("stele build", () => {
     await expect(readFile(join(root, "dist", "index.html"), "utf8")).rejects.toThrow();
   });
 
-  test("omits draft pages with --exclude-drafts", async () => {
+  test("builds draft pages by default", async () => {
     const root = await makeProject({
       docs: {
         "index.md": doc("Home", "See [draft](draft.md)."),
@@ -118,11 +146,32 @@ describe("stele build", () => {
     });
     expect((await runCli(["build", "--out", "dist"], root)).code).toBe(0);
     expect((await readFile(join(root, "dist", "draft.html"), "utf8")).length).toBeGreaterThan(0);
+  });
 
-    const excluded = await runCli(["build", "--out", "dist2", "--exclude-drafts"], root);
+  test("omits draft pages with --exclude-drafts", async () => {
+    const root = await makeProject({
+      docs: {
+        "index.md": doc("Home", "Public page."),
+        "draft.md": doc("Draft", "Work in progress.", "draft: true\n"),
+      },
+    });
+    const excluded = await runCli(["build", "--out", "dist", "--exclude-drafts"], root);
     expect(excluded.code).toBe(0);
     expect(excluded.stdout).toContain("1 page,");
-    await expect(readFile(join(root, "dist2", "draft.html"), "utf8")).rejects.toThrow();
+    await expect(readFile(join(root, "dist", "draft.html"), "utf8")).rejects.toThrow();
+  });
+
+  test("rejects links to pages excluded as drafts", async () => {
+    const root = await makeProject({
+      docs: {
+        "index.md": doc("Home", "See [draft](draft.md)."),
+        "draft.md": doc("Draft", "Work in progress.", "draft: true\n"),
+      },
+    });
+    const result = await runCli(["build", "--out", "dist", "--exclude-drafts"], root);
+    expect(result.code).toBe(1);
+    expect(result.stdout).toContain("error[broken-link]");
+    await expect(readFile(join(root, "dist", "index.html"), "utf8")).rejects.toThrow();
   });
 
   test("reports JSON build totals", async () => {
@@ -200,6 +249,20 @@ describe("CLI surface", () => {
     const command = await runCli(["frobnicate"], REPO_ROOT);
     expect(command.code).toBe(2);
     expect(command.stderr).toContain("unknown command");
+  });
+
+  test("rejects flags that do not apply to the command", async () => {
+    const checkPort = await runCli(["check", "--port", "4173"], REPO_ROOT);
+    expect(checkPort.code).toBe(2);
+    expect(checkPort.stderr).toContain("--port is not valid with check");
+
+    const serveJson = await runCli(["serve", "--json"], REPO_ROOT);
+    expect(serveJson.code).toBe(2);
+    expect(serveJson.stderr).toContain("--json is not valid with serve");
+
+    const buildHost = await runCli(["build", "--host", "0.0.0.0"], REPO_ROOT);
+    expect(buildHost.code).toBe(2);
+    expect(buildHost.stderr).toContain("--host is not valid with build");
   });
 
   test("reports a missing docs directory", async () => {

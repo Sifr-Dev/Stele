@@ -7,14 +7,14 @@ dir: rtl
 tags:
   - reference
   - arabic
-updated: 2026-11-29
+updated: 2026-12-02
 ---
 
 # مرجع سطر الأوامر
 
 للأداة ثلاثة أوامر عاملة. كل الرايات بالصيغة الطويلة، ولا يوجد من الاختصارات
-إلا `-h` و`-v`. الرايات والأوامر غير المعروفة تُنهي التنفيذ بالرمز `2` دون
-المساس بنظام الملفات.
+إلا `-h` و`-v`. الرايات والأوامر غير المعروفة، والرايات المستخدمة خارج أمرها،
+تُنهي التنفيذ بالرمز `2` دون المساس بنظام الملفات.
 
 ## الصيغة العامة
 
@@ -38,12 +38,14 @@ stele serve [--src docs] [--out .stele/preview] [--port 4173] [--host 127.0.0.1]
 | `--external` | check, build, serve | معطّل | فحص الروابط البعيدة |
 | `--strict` | check, build, serve | معطّل | معاملة التحذيرات كأخطاء |
 | `--json` | check, build | معطّل | مخرجات قابلة للقراءة آليًا |
-| `--quiet` | check, build | معطّل | طباعة الأخطاء فقط |
+| `--quiet` | check, build | معطّل | الأخطاء فقط، دون تحذيرات أو ملخّصات نجاح |
 | `--port` | serve | `4173` | المنفذ؛ و`0` يختار منفذًا حرًا |
 | `--host` | serve | `127.0.0.1` | عنوان الاستماع |
+| `--help`, `-h` | الكل | معطّل | طباعة الاستخدام |
+| `--version`, `-v` | الكل | معطّل | طباعة الإصدار |
 
-ينفّذ `serve` الفحوص وبناءً كاملًا قبل أن يبدأ الاستماع. وفشل الفحص يعني عدم
-تشغيل الخادم.
+تمرير راية خارج أمرها ينتهي بالرمز `2` قبل قراءة أي ملف. وينفّذ `serve` الفحوص
+وبناءً كاملًا قبل أن يبدأ الاستماع. وفشل الفحص يعني عدم تشغيل الخادم.
 
 ## رموز الخروج
 
@@ -51,7 +53,7 @@ stele serve [--src docs] [--out .stele/preview] [--port 4173] [--host 127.0.0.1]
 | --- | --- |
 | `0` | نجحت الفحوص، وكُتب الإخراج في حال build/serve |
 | `1` | خطأ واحد على الأقل، أو تحذير مع `--strict` |
-| `2` | خطأ استخدام، أو مجلد توثيق مفقود، أو عقد غير قابل للقراءة |
+| `2` | خطأ استخدام، أو مجلد توثيق مفقود، أو عقد مفقود أو غير مقروء، أو لا صفحات للبناء، أو فشل غير متوقّع |
 
 ## مخرجات مرصودة
 
@@ -59,7 +61,7 @@ stele serve [--src docs] [--out .stele/preview] [--port 4173] [--host 127.0.0.1]
 
 ```console title="stele check"
 $ stele check --src fixtures/docs --contract fixtures/docs/stele.contract.json
-stele check: ok — 8 pages, 33 links, 33 contract checks, 0 errors, 0 warnings
+stele check: ok - 8 pages, 33 links, 33 contract checks, 0 errors, 0 warnings
 ```
 
 ويطبع البناء الملخّص نفسه مع عدد الملفات المكتوبة:
@@ -67,7 +69,7 @@ stele check: ok — 8 pages, 33 links, 33 contract checks, 0 errors, 0 warnings
 ```console title="stele build"
 $ stele build --src fixtures/docs --contract fixtures/docs/stele.contract.json --out dist
 stele build: 8 pages, 33 links, 33 contract checks, 0 errors, 0 warnings
-stele build: wrote 12 files (75.3 KiB) to dist
+stele build: wrote 12 files (75.5 KiB) to dist
 ```
 
 توجد مجموعة `fixtures/broken` لإظهار مخرجات الفشل. تُفحص دون عقد، فلا تظهر إلا
@@ -84,12 +86,14 @@ fixtures/broken/index.md:12 error[missing-anchor] page guide/setup.md has no anc
   hint: known ids: setup, duplicate, duplicate-1
 fixtures/broken/reference/notes.md:1 error[orphan-page] page is not reachable from index.md
   hint: link it from the landing page or another reachable page
-fixtures/broken/reference/notes.md:5 error[frontmatter-invalid] status: unknown field; allowed fields are title, description, order, tags, draft, updated
-stele check: failed — 3 pages, 3 links, 6 errors, 0 warnings
+fixtures/broken/reference/notes.md:5 error[frontmatter-invalid] status: unknown field; allowed fields are title, description, order, tags, draft, updated, lang, dir
+stele check: failed - 3 pages, 3 links, 6 errors, 0 warnings
 ```
 
-يعيد `--json` كائنًا بالشكل `{ ok, summary, diagnostics }` مع النصوص نفسها ورمز
-الخروج نفسه، فيمكن لـ CI أرشفة النسخة القابلة للقراءة آليًا.
+يعيد `check --json` الكائن `{ ok, summary, diagnostics }` مع النصوص نفسها ورمز
+الخروج نفسه، فيمكن لـ CI أرشفة النسخة القابلة للقراءة آليًا. ويعيد
+`build --json` الناجح `{ ok, pages, files, bytes, outDir }`، ويعيد
+`build --json` الفاشل أو العقد غير القابل للتحميل `{ ok: false, diagnostics }`.
 
 ## الحتمية
 

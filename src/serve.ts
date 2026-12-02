@@ -86,7 +86,7 @@ function notFound(): Response {
   return new Response(
     `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 – not found</title></head>
+<title>404 - not found</title></head>
 <body style="font-family: system-ui, sans-serif; margin: 4rem auto; max-width: 32rem; line-height: 1.6">
 <h1>404</h1><p>This page is not part of the preview build.</p><p><a href="/">Back to the docs</a></p>
 </body></html>`,

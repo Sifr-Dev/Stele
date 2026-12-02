@@ -70,7 +70,7 @@ try {
     for (const file of changed) process.stderr.write(`  differs: ${file}\n`);
     process.exitCode = 1;
   } else {
-    process.stdout.write(`stele determinism: ok — ${filesA.length} files byte-identical across two builds\n`);
+    process.stdout.write(`stele determinism: ok: ${filesA.length} files byte-identical across two builds\n`);
   }
 } finally {
   await Promise.all([rm(first, { recursive: true, force: true }), rm(second, { recursive: true, force: true })]);

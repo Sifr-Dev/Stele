@@ -30,6 +30,23 @@ const FLAGS: Record<string, FlagKind> = {
   version: "boolean",
 };
 
+/** Flags that are meaningful for each working command. */
+const FLAG_COMMANDS: Record<string, readonly string[]> = {
+  src: ["check", "build", "serve"],
+  out: ["build", "serve"],
+  contract: ["check", "build", "serve"],
+  title: ["build", "serve"],
+  port: ["serve"],
+  host: ["serve"],
+  external: ["check", "build", "serve"],
+  strict: ["check", "build", "serve"],
+  json: ["check", "build"],
+  quiet: ["check", "build"],
+  "no-check": ["build", "serve"],
+  "no-contract": ["check", "build", "serve"],
+  "exclude-drafts": ["check", "build", "serve"],
+};
+
 interface ParsedArgs {
   command: string;
   flags: Map<string, string | true>;
@@ -86,7 +103,7 @@ function parseArgs(argv: string[]): ParsedArgs {
   return { command, flags, positionals };
 }
 
-const USAGE = `Stele ${VERSION} — docs-as-code build with link and contract checks
+const USAGE = `Stele ${VERSION}: docs-as-code build with link and contract checks
 
 Usage:
   stele build [options]     Parse docs, run checks, write a static site
@@ -150,6 +167,12 @@ async function main(argv: string[]): Promise<number> {
   if (!["build", "check", "serve"].includes(command)) {
     throw new UsageError(`unknown command "${command}"`);
   }
+  for (const name of flags.keys()) {
+    const allowed = FLAG_COMMANDS[name];
+    if (allowed && !allowed.includes(command)) {
+      throw new UsageError(`--${name} is not valid with ${command}`);
+    }
+  }
   if (command === "check" && flags.has("no-check")) {
     throw new UsageError("--no-check is not valid with check");
   }
@@ -189,9 +212,13 @@ async function main(argv: string[]): Promise<number> {
         const loaded = await loadContract(contractPath, explicit ?? "stele.contract.json");
         contractDisplay = explicit ?? "stele.contract.json";
         if (loaded.contract === null) {
-          printDiagnostics(loaded.diagnostics, false, json);
-          if (!json) process.stdout.write("stele check: failed — contract could not be loaded\n");
-          return 1;
+          if (json) {
+            process.stdout.write(`${JSON.stringify({ ok: false, diagnostics: loaded.diagnostics }, null, 2)}\n`);
+          } else {
+            printDiagnostics(loaded.diagnostics, false, false);
+            process.stdout.write("stele check: failed: contract could not be loaded\n");
+          }
+          return 2;
         }
         contract = loaded.contract;
         hasContract = true;
@@ -240,7 +267,7 @@ async function main(argv: string[]): Promise<number> {
       );
     } else {
       printDiagnostics(report.diagnostics, quiet, false);
-      process.stdout.write(`stele check: ${failed ? "failed" : "ok"} — ${summary}\n`);
+      if (!quiet) process.stdout.write(`stele check: ${failed ? "failed" : "ok"} - ${summary}\n`);
     }
     return failed ? 1 : 0;
   }
@@ -249,8 +276,8 @@ async function main(argv: string[]): Promise<number> {
   if (failed) {
     if (wantsJson) {
       process.stdout.write(`${JSON.stringify({ ok: false, diagnostics: report.diagnostics }, null, 2)}\n`);
-    } else {
-      process.stdout.write(`stele ${command}: failed — ${summary}\n`);
+    } else if (!quiet) {
+      process.stdout.write(`stele ${command}: failed - ${summary}\n`);
     }
     return 1;
   }
@@ -280,8 +307,10 @@ async function main(argv: string[]): Promise<number> {
         )}\n`,
       );
     } else {
-      if (!quiet) process.stdout.write(`stele build: ${summary}\n`);
-      process.stdout.write(`stele build: wrote ${result.files.length} files (${formatBytes(result.bytes)}) to ${out}\n`);
+      if (!quiet) {
+        process.stdout.write(`stele build: ${summary}\n`);
+        process.stdout.write(`stele build: wrote ${result.files.length} files (${formatBytes(result.bytes)}) to ${out}\n`);
+      }
     }
     return 0;
   }
