@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lockup-dark.svg">
-  <img src="assets/brand/lockup-light.svg" alt="Sifr" width="512">
-</picture>
+<p align="center"><img src="assets/brand/product.svg" alt="Stele" width="64" height="64"></p>
 
 # Stele
 
@@ -320,6 +317,8 @@ The product documentation lives in `docs/` and is checked by Stele itself:
 - [Contracts](docs/guide/contracts.md)
 - [CLI reference](docs/reference/cli.md)
 - [Arabic documentation](docs/ar/index.md)
+
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/stele/">Stele</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## License
 
