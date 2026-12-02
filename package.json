@@ -12,6 +12,13 @@
   "bin": {
     "stele": "./src/cli.ts"
   },
+  "files": [
+    "src",
+    "assets/brand",
+    "README.md",
+    "README.ar.md",
+    "LICENSE"
+  ],
   "engines": {
     "bun": ">=1.1"
   },
@@ -25,10 +32,12 @@
     "check:determinism": "bun scripts/determinism.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "verify": "bun run typecheck && bun run test && bun run check && bun run check:fixtures && bun run build && bun run check:determinism"
+    "lint": "oxlint src tests scripts",
+    "verify": "bun run typecheck && bun run lint && bun run test && bun run check && bun run check:fixtures && bun run build && bun run check:determinism"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
   }
 }
