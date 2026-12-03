@@ -24,9 +24,22 @@ contract drift. It is a build tool, not a hosted documentation platform.
   uses `Bun.serve`.
 - No runtime dependencies. The Markdown parser, highlighter and preview server
   are local code.
-- Stele is not published to npm. Install it from the repository.
+- Stele is published on npm as `@sifr-dev/stele`.
 
-## Install from the repository
+## Install
+
+```sh
+bunx @sifr-dev/stele version
+```
+
+Or install it globally:
+
+```sh
+bun add -g @sifr-dev/stele
+stele version
+```
+
+### Work from the repository
 
 ```sh
 git clone https://github.com/Sifr-Dev/Stele.git

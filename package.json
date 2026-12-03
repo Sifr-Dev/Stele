@@ -1,10 +1,13 @@
 {
-  "name": "stele",
+  "name": "@sifr-dev/stele",
   "version": "0.1.0",
   "description": "Docs-as-code static site builder with link, anchor, and contract checks.",
   "type": "module",
   "license": "MIT",
-  "author": "Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>",
+  "author": {
+    "name": "Mohamed Salahy",
+    "email": "salahi@argossecops.com"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Sifr-Dev/Stele.git"
@@ -39,5 +42,8 @@
     "@types/bun": "^1.4.5",
     "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
