@@ -83,3 +83,4 @@ stele version     # print the version
 الوثائق الإنجليزية هي المرجع الأساسي: [دليل الفحوص](../guide/checks.md)،
 و[مرجع CLI](../reference/cli.md)، و[العقود](../guide/contracts.md).
 ويمكن العودة إلى [فهرس التوثيق الإنجليزي](../index.md).
+

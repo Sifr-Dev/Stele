@@ -60,3 +60,4 @@ and run the command again; nothing is cached between runs.
 
 Read the [metering model](metering.md#aggregation-windows) before choosing a
 window, or jump to the [CLI reference](../reference/cli.md#commands).
+

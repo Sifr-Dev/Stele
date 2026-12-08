@@ -139,3 +139,4 @@ one is wrong.
 
 - [Run the checks](checks.md#contract-and-openapi-failures)
 - [CLI flags](../reference/cli.md#options)
+

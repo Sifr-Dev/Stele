@@ -131,3 +131,4 @@ describe("validateFrontmatter", () => {
     expect(issues.map((issue) => issue.field)).toContain("dir");
   });
 });
+

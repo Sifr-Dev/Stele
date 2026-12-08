@@ -110,3 +110,4 @@ template supplies the page `<h1>` and the duplicate body heading is skipped.
 
 Read [Checks](checks.md#broken-links) to see what fails a build, or go straight
 to the [contract format](contracts.md#contract-file).
+

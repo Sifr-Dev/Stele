@@ -131,3 +131,4 @@ docs/index.md:18 error[missing-anchor] page guide/install.md has no anchor "#ver
 - [اكتب العقد](contracts.md)
 - [رايات CLI ورموز الخروج](../reference/cli.md)
 - [نسخة الفحص بالإنجليزية](../../guide/checks.md)
+

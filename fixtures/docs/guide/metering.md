@@ -62,3 +62,4 @@ Rejected events are not retried automatically. See
 - [Send usage over HTTP](../api/authentication.md#send-an-api-key)
 - [Read quota state](../api/events.md#read-a-quota)
 - [Inspect the CLI commands](../reference/cli.md#commands)
+

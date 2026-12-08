@@ -77,3 +77,4 @@ output is written. Pass `--no-check` only when debugging the renderer.
 - [Write a contract](guide/contracts.md#contract-file)
 - [CLI reference](reference/cli.md#exit-codes)
 - [التوثيق بالعربية](ar/index.md)
+
