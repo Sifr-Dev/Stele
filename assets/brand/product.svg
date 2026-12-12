@@ -1,16 +1,1 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_4_5747)">
-<path d="M64 0H0V64H64V0Z" fill="#020307"/>
-<path d="M64 0H0V64H64V0Z" fill="#E8EDE9"/>
-<path d="M16 6.66663H48V32C48 41.7777 42.6667 49.7777 32 56C21.3333 49.7777 16 41.7777 16 32V6.66663Z" fill="#020307"/>
-<path d="M41.0667 14.4H22.9333V18.6667H41.0667V14.4Z" fill="#E8EDE9"/>
-<path d="M41.0667 22.9333H22.9333V27.2H41.0667V22.9333Z" fill="#E8EDE9"/>
-<path d="M41.0667 31.4667H22.9333V35.7333H41.0667V31.4667Z" fill="#E8EDE9"/>
-<path d="M32 44.2667C33.7673 44.2667 35.2 42.834 35.2 41.0667C35.2 39.2994 33.7673 37.8667 32 37.8667C30.2327 37.8667 28.8 39.2994 28.8 41.0667C28.8 42.834 30.2327 44.2667 32 44.2667Z" fill="#E8EDE9"/>
-</g>
-<defs>
-<clipPath id="clip0_4_5747">
-<rect width="64" height="64" fill="white"/>
-</clipPath>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="stele emblem"><rect x="2" y="2" width="96" height="96" rx="2" fill="#FFFFFF" stroke="#11131A" stroke-width="4"/><polygon points="34,84 34,26 50,14 66,26 66,84" fill="#0D0F17"/><rect x="44" y="34" width="12" height="12" fill="#DC3522" transform="rotate(45 50.0 40.0)"/><rect x="22" y="80" width="56" height="8" fill="#DC3522"/></svg>
