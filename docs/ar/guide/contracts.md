@@ -139,4 +139,3 @@ stele.contract.json error[contract-heading-missing] page "guide/install.md" must
 - [شغّل الفحوص](checks.md)
 - [الرايات](../reference/cli.md)
 - [نسخة العقد بالإنجليزية](../../guide/contracts.md)
-

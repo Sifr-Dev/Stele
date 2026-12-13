@@ -287,39 +287,6 @@ anchor, a duplicate heading, a missing code language, an orphan page and an
 unknown frontmatter field. CI runs the same checks on every push and pull
 request, including that expected failure.
 
-## What Stele does not do
-
-- **Not a full Markdown implementation.** It supports ATX and setext headings,
-  paragraphs, fenced and indented code, ordered and unordered lists, blockquotes,
-  pipe tables, horizontal rules, links, images, inline code, emphasis,
-  strikethrough and autolinks. Raw HTML is escaped, not rendered. Footnotes,
-  definition lists and MDX are unsupported.
-- **Not a general YAML parser.** Frontmatter is limited to top-level scalars, flow
-  arrays and block arrays of scalars.
-- **No full-text search service.** The build emits a static JSON index. The
-  browser searches title, description, level-2 and deeper headings, and the first
-  1500 characters of each page. Results use a fixed field-weight score. There is
-  no stemming, fuzzy matching or external search service.
-- **No deep external-link validation.** `--external` sends `HEAD`, falls back to
-  `GET` on `405`/`501`, times out after 8 seconds and runs six requests at a time.
-  It does not render pages or inspect response bodies.
-- **No schema validation for OpenAPI.** It checks the document version, `info`,
-  `paths`, responses, path parameters, duplicate operation ids and route coverage
-  in both directions. It does not validate schemas, examples or security
-  requirements.
-- **No incremental build.** Every run parses and renders the whole docs tree. The
-  manifest only removes stale outputs.
-- **One docs root.** There are no versioned docs, themes, plugins or multiple
-  source trees. Arabic pages set `lang` and `dir`, but the generated navigation,
-  search labels and footer are English.
-- **No code execution.** Fence metadata such as `runnable` is recorded, never run.
-- **No production server.** `serve` has no watch mode, caching or range requests.
-  It is for local review.
-- **No asset pipeline.** Non-Markdown files are copied byte for byte. There is no
-  image optimization, hashing or fingerprinting.
-- **No Node.js support.** The CLI and preview server target Bun. Do not install
-  this package on a Node-only host.
-
 ## Documentation
 
 The product documentation lives in `docs/` and is checked by Stele itself:

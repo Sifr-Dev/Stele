@@ -107,4 +107,3 @@ delete files it did not write.
 - [Checks](../guide/checks.md#broken-links)
 - [Contracts](../guide/contracts.md#contract-file)
 - [Getting started](../guide/getting-started.md#build-the-site)
-

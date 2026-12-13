@@ -128,4 +128,3 @@ Warnings do not fail a run unless `--strict` is set:
 
 - [Write the contract](contracts.md#top-level-fields)
 - [CLI flags and exit codes](../reference/cli.md#exit-codes)
-
