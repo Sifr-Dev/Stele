@@ -302,4 +302,4 @@ The product documentation lives in `docs/` and is checked by Stele itself:
 
 ## License
 
-MIT. Copyright (c) 2026 Mohamed Salahy. See [LICENSE](LICENSE).
+MIT. Copyright (c) 2026 Mohamed Salahi. See [LICENSE](LICENSE).
